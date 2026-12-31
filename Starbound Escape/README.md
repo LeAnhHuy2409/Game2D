@@ -1,32 +1,32 @@
 # Starbound Escape
 
-Game hành động đi cảnh 2D pha yếu tố **Roguelike** (2D Action Platformer / Roguelike) được xây dựng trên **Unity**. Người chơi chọn nhân vật, chiến đấu qua nhiều bản đồ với hệ thống quái vật, boss, vật phẩm tăng sức mạnh và độ khó tăng dần theo thời gian.
+A 2D Action Platformer with **Roguelike** elements built in **Unity**. Players choose a character and fight across multiple maps featuring diverse enemies, bosses, power-up items, and real-time escalating difficulty.
 
-## Thông tin kỹ thuật
+## Technical Overview
 
 - **Engine:** Unity `6000.6.4f1`
 - **Render Pipeline:** Universal Render Pipeline 2D (`com.unity.render-pipelines.universal`)
-- **Packages chính:**
+- **Key Packages:**
   - `com.unity.inputsystem` (`1.20.0`)
   - `com.unity.cinemachine` (`6.6.0`)
   - `com.unity.2d.*` (Animation, Aseprite, PSDImporter, Tilemap, SpriteShape)
   - `com.unity.timeline` (`6.6.0`)
   - `com.unity.ugui` & UI Toolkit (`UIDocument`)
 
-## Tính năng nổi bật
+## Key Features
 
-- **Chọn nhân vật (`CharacterSelectionController.cs`):** Hỗ trợ lựa chọn giữa 2 nhân vật **Astronaut** và **Bandit** tại `CharacterSelectScene.unity`.
-- **Chiến đấu kết hợp cận chiến & tầm xa (`PlayerController.cs`):**
-  - Đánh cận chiến (`Slash`, cooldown `1s`) và bắn súng (`Shoot`, băng đạn 5 viên, nạp đạn `2s`).
-  - Hỗ trợ leo thang (`climbableLayer`), tương tác vật thể (`IInteractable`), nhặt vật phẩm rơi (`ItemDrop`, `ItemData`), mở rương (`Chest`, `RareChest`), đền thờ (`ShrineGresha`), cổng dịch chuyển (`TeleportPortal`) và né bẫy (`SpikeTrap`).
-- **Hệ thống Roguelike & Lưu dữ liệu qua màn (`GameManager.cs`):**
-  - Lưu trữ máu, vàng và vật phẩm giữa các màn (`SavedPlayerData`).
-  - Độ khó tăng dần theo thời gian thực (`EASY` → `MEDIUM` → `HARD` → `NIGHTMARE` → `LUNATIC`).
-- **Hệ thống quái & Boss đa dạng:**
-  - Quái thường: `BugEnemyController`, `ClaymanController`, `GolemController`, `ImpController`...
-  - Boss: `BossController`, `BossImpController`, `BossLizardController`, `BossController5`...
+- **Character Selection (`CharacterSelectionController.cs`):** Choose between 2 playable characters—**Astronaut** and **Bandit**—in `CharacterSelectScene.unity`.
+- **Hybrid Melee & Ranged Combat (`PlayerController.cs`):**
+  - Melee attack (`Slash`, `1s` cooldown) and ranged gunplay (`Shoot`, 5-round magazine, `2s` reload).
+  - Supports ladder climbing (`climbableLayer`), object interaction (`IInteractable`), item drops (`ItemDrop`, `ItemData`), chests (`Chest`, `RareChest`), shrines (`ShrineGresha`), teleport portals (`TeleportPortal`), and hazards (`SpikeTrap`).
+- **Roguelike Progression & Cross-Level Persistence (`GameManager.cs`):**
+  - Persists player health, gold, and collected items across stages (`SavedPlayerData`).
+  - Dynamic difficulty scaling over elapsed playtime (`EASY` → `MEDIUM` → `HARD` → `NIGHTMARE` → `LUNATIC`).
+- **Diverse Enemies & Bosses:**
+  - Standard enemies: `BugEnemyController`, `ClaymanController`, `GolemController`, `ImpController`, and more.
+  - Bosses: `BossController`, `BossImpController`, `BossLizardController`, `BossController5`, and more.
 
-## Tiến trình màn chơi (Build Settings)
+## Level Progression (Build Settings)
 
 1. `Assets/Scenes/SplashScreen.unity`
 2. `Assets/Scenes/Menu.unity`
@@ -37,40 +37,40 @@ Game hành động đi cảnh 2D pha yếu tố **Roguelike** (2D Action Platfor
 7. `Assets/Scenes/Map 4(Quyen).unity`
 8. `Assets/Scenes/Map 5(LanAnh.unity`
 
-## Điều khiển mặc định
+## Default Controls
 
-Theo cấu hình mặc định trong `PlayerController.cs`:
+As configured in `PlayerController.cs`:
 
-| Hành động | Phím / Chuột |
+| Action | Keyboard / Mouse |
 | --- | --- |
-| Di chuyển / Leo thang | `W A S D` hoặc các phím mũi tên |
-| Nhảy | `Space`, `W`, hoặc `Mũi tên lên` |
-| Bắn | `Chuột trái`, `J`, hoặc `E` |
-| Chém cận chiến | `Chuột phải`, `K`, hoặc `Q` |
-| Tương tác (rương, đền, cổng) | `F` hoặc `E` |
+| Move / Climb Ladder | `W A S D` or Arrow Keys |
+| Jump | `Space`, `W`, or `Up Arrow` |
+| Shoot | `Left Click`, `J`, or `E` |
+| Melee Slash | `Right Click`, `K`, or `Q` |
+| Interact (Chest, Shrine, Portal) | `F` or `E` |
 
-## Cấu trúc thư mục chính
+## Project Structure
 
 ```text
 Starbound Escape/
 ├── Assets/
-│   ├── Scenes/          # SplashScreen, Menu, CharacterSelectScene và các Map 1 -> 5
+│   ├── Scenes/          # SplashScreen, Menu, CharacterSelectScene, and Map 1 -> 5
 │   ├── Scripts/
 │   │   ├── Core/        # GameManager, AudioManager, ParallaxBackground, SimpleObjectPooler
-│   │   ├── Enemy/       # Các controller cho quái và Boss
+│   │   ├── Enemy/       # Enemy and Boss controllers
 │   │   ├── EnemySpawn/  # EnemySpawner
 │   │   ├── Interactable/# Chest, RareChest, ShrineGresha, TeleportPortal, ItemData, ItemDrop
 │   │   ├── Player/      # PlayerController, PlayerStats, PlayerInventory, PlayerSpawner, Projectile
 │   │   ├── UI/          # SplashScreenController, MainMenuController, CharacterSelectionController, UIManager
 │   │   └── Bẫy/         # SpikeTrap
-│   ├── Map2/, Map3_th/, Map5_lanh/  # Tài nguyên và script riêng theo từng màn
-│   └── Settings/        # Cấu hình URP 2D & Input System
+│   ├── Map2/, Map3_th/, Map5_lanh/  # Stage-specific assets and scripts
+│   └── Settings/        # URP 2D & Input System configuration
 ├── Packages/
 └── ProjectSettings/
 ```
 
-## Hướng dẫn chạy project
+## Getting Started
 
-1. Mở **Unity Hub** với phiên bản **Unity `6000.6.4f1`**.
-2. Chọn **Add → Add project from disk** và mở thư mục `Starbound Escape/`.
-3. Mở scene `Assets/Scenes/SplashScreen.unity` (hoặc `Assets/Scenes/Menu.unity`) và nhấn **Play**.
+1. Open **Unity Hub** with **Unity `6000.6.4f1`**.
+2. Click **Add → Add project from disk** and open the `Starbound Escape/` folder.
+3. Open `Assets/Scenes/SplashScreen.unity` (or `Assets/Scenes/Menu.unity`) and press **Play**.
